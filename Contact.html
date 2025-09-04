@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --primary-bg: #495449;
+        --secondary-bg: #3c423c;
+        --text-color: #b0b0b0;
+        --heading-color: #ffffff;
+        --link-color: #ffffff;
+        --btn-bg: #90b355;
+        --btn-text: #ffffff;
+        --social-bg: #5f665f;
+        --social-link: #ffffff;
+      }
+
+      .sec1 {
+        height: 100px;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+      .sec1.sticky {
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .navbar-brand {
+        font-size: 2.5rem;
+        color: #81c408 !important;
+      }
+      .nav-link {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #6c757d !important;
+        margin-right: 15px;
+      }
+
+      .nav-link.active {
+        color: #81c408 !important;
+      }
+
+      .icon-btn {
+        border: 1px solid #ffb524;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #81c408;
+        position: relative;
+        margin-left: 10px;
+        text-decoration: none;
+      }
+
+      .cart-icon {
+        background-color: #81c408;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        margin-left: 10px;
+        text-decoration: none;
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #ffb524;
+        color: white;
+        border-radius: 50%;
+        padding: 0 6px;
+        font-size: 0.75rem;
+      }
+
+      .header {
+        height: 200px;
+        width: 100%;
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+          url(cart-page-header-img.jpg);
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .header h1 {
+        color: white;
+        font-size: 50px;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      h1 {
+        text-align: center;
+      }
+      .container-main {
+        padding: 50px 0;
+      }
+      .card-custom {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 24px;
+        margin-bottom: 24px;
+      }
+      .form-control-custom {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 12px;
+        background-color: #f7f7f7;
+        margin-bottom: 16px;
+      }
+      .form-control-custom:focus {
+        box-shadow: none;
+        border-color: #81c408;
+        background-color: #fff;
+      }
+      .btn-custom {
+        background-color: #fff;
+        color: #81c408;
+        border: 2px solid #ffc107;
+        border-radius: 8px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      .btn-custom:hover {
+        background-color: #ffc107;
+        color: #fff;
+      }
+      .info-icon-card {
+        color: #81c408;
+        font-size: 24px;
+      }
+      .info-icon-card .fa-solid {
+        font-size: 1.5rem;
+        margin-right: 15px;
+      }
+      .info-card-text {
+        color: #555;
+        font-size: 1rem;
+      }
+      .card-contact-info {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 24px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+      }
+      .card-contact-info h5 {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0;
+      }
+      .card-contact-info p {
+        margin-bottom: 0;
+        color: #6c757d;
+      }
+      .icon-container {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-color: #e6f3d4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 15px;
+      }
+      .footer {
+        background-color: var(--primary-bg);
+        color: var(--text-color);
+        padding: 50px 0;
+      }
+
+      .social-icons a {
+        color: var(--social-link);
+        background-color: var(--social-bg);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 5px;
+        text-decoration: none;
+      }
+
+      .footer h4 {
+        color: var(--heading-color);
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .footer .btn-link {
+        color: var(--text-color);
+        text-decoration: none;
+        line-height: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sec1">
+      <nav class="navbar navbar-expand-lg bg-light p-3 fixed-top">
+        <div class="container-fluid">
+          <a class="navbar-brand fw-bold" href="#">Fruitables</a>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="Shop.html">Shop</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="shop_detail.html">Shop Detail</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  id="navbarDropdownPages"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                >
+                  Pages
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Cart</a></li>
+                  <li><a class="dropdown-item" href="#">Checkout</a></li>
+                  <li>
+                    <a class="dropdown-item" href="Testimonial.html"
+                      >Testimonial</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="404_page.html">404 Page</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="Contact.html">Contact</a>
+              </li>
+            </ul>
+          </div>
+          <div class="d-flex align-items-center">
+            <a href="#" class="icon-btn me-2">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+            <a href="#" class="cart-icon position-relative me-2">
+              <i class="fa-solid fa-shopping-bag"></i>
+              <span class="cart-badge" id="cart-count">0</span>
+            </a>
+            <a href="#" class="cart-icon">
+              <i class="fa-solid fa-user"></i>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="header">
+      <h1>Contact</h1>
+    </div>
+
+    <div class="container container-main">
+      <div class="row g-4">
+        <!-- Contact Form Section -->
+        <div class="col-lg-7">
+          <div class="card-custom">
+            <form>
+              <div class="mb-3">
+                <label for="name" class="form-label visually-hidden"
+                  >Your Name</label
+                >
+                <input
+                  type="text"
+                  class="form-control form-control-custom"
+                  id="name"
+                  placeholder="Your Name"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label visually-hidden"
+                  >Enter Your Email</label
+                >
+                <input
+                  type="email"
+                  class="form-control form-control-custom"
+                  id="email"
+                  placeholder="Enter Your Email"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label visually-hidden"
+                  >Your Message</label
+                >
+                <textarea
+                  class="form-control form-control-custom"
+                  id="message"
+                  rows="7"
+                  placeholder="Your Message"
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-custom w-100">Submit</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Information Cards Section -->
+        <div class="col-lg-5">
+          <div class="d-flex flex-column h-100">
+            <!-- Address Card -->
+            <div class="card-contact-info flex-grow-1">
+              <div class="icon-container">
+                <i class="fa-solid fa-map-marker-alt info-icon-card"></i>
+              </div>
+              <div>
+                <h5>Address</h5>
+                <p class="info-card-text">123 Street New York, USA</p>
+              </div>
+            </div>
+
+            <!-- Mail Card -->
+            <div class="card-contact-info flex-grow-1">
+              <div class="icon-container">
+                <i class="fa-solid fa-envelope info-icon-card"></i>
+              </div>
+              <div>
+                <h5>Mail Us</h5>
+                <p class="info-card-text">info@example.com</p>
+              </div>
+            </div>
+
+            <!-- Telephone Card -->
+            <div class="card-contact-info flex-grow-1">
+              <div class="icon-container">
+                <i class="fa-solid fa-phone info-icon-card"></i>
+              </div>
+              <div>
+                <h5>Telephone</h5>
+                <p class="info-card-text">(+012) 3456 7890</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container-fluid py-5">
+        <div class="container">
+          <div class="row g-5">
+            <div class="col-lg-3 col-md-6 d-flex align-items-center">
+              <div class="logo">
+                <h1 class="text-info display-6 mb-0">Fruitables</h1>
+                <p class="text-white-50">Fresh products</p>
+              </div>
+            </div>
+            <div
+              class="col-lg-6 col-md-6 d-flex align-items-center justify-content-center"
+            >
+              <div class="input-group">
+                <input
+                  type="email"
+                  class="form-control rounded-pill border-0 py-3 ps-4 pe-5"
+                  placeholder="Your Email"
+                />
+                <button
+                  type="button"
+                  class="btn text-white py-3 px-4"
+                  style="
+                    background-color: #90b355;
+                    border-radius: 0 50px 50px 0;
+                    margin-left: -50px;
+                    z-index: 1;
+                  "
+                >
+                  Subscribe Now
+                </button>
+              </div>
+            </div>
+            <div
+              class="col-lg-3 col-md-6 d-flex justify-content-end align-items-center"
+            >
+              <div class="d-flex social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+          <hr class="my-4" style="border-color: #5f665f" />
+          <div class="row g-5">
+            <div class="col-lg-3 col-md-6">
+              <div class="footer-item">
+                <h4 class="text-white mb-4">Why People Like Us!</h4>
+                <p>
+                  Typesetting, remaining essentially unchanged. It was
+                  popularised in the 1960s with the like Aldus PageMaker
+                  including of Lorem Ipsum.
+                </p>
+                <a
+                  href="#"
+                  class="btn border-secondary rounded-pill text-white py-3 px-5 mt-4"
+                  style="background-color: #90b355"
+                  >Read More</a
+                >
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="d-flex flex-column text-start footer-item">
+                <h4 class="text-white mb-4">Shop Info</h4>
+                <a class="btn-link text-white-50" href="#">About Us</a>
+                <a class="btn-link text-white-50" href="#">Contact Us</a>
+                <a class="btn-link text-white-50" href="#">Privacy Policy</a>
+                <a class="btn-link text-white-50" href="#">Terms & Condition</a>
+                <a class="btn-link text-white-50" href="#">Return Policy</a>
+                <a class="btn-link text-white-50" href="#">FAQs & Help</a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="d-flex flex-column text-start footer-item">
+                <h4 class="text-white mb-4">Account</h4>
+                <a class="btn-link text-white-50" href="#">My Account</a>
+                <a class="btn-link text-white-50" href="#">Shop details</a>
+                <a class="btn-link text-white-50" href="#">Shopping Cart</a>
+                <a class="btn-link text-white-50" href="#">Wishlist</a>
+                <a class="btn-link text-white-50" href="#">Order History</a>
+                <a class="btn-link text-white-50" href="#"
+                  >International Orders</a
+                >
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="footer-item">
+                <h4 class="text-white mb-4">Contact</h4>
+                <p>Address: 1429 Netus Rd, NY 48247</p>
+                <p>Email: Example@gmail.com</p>
+                <p>Phone: +0123 4567 8910</p>
+                <p class="mb-3">Payment Accepted</p>
+                <div class="payment-icons">
+                  <span class="badge bg-primary me-1">VISA</span>
+                  <span class="badge bg-warning me-1">MC</span>
+                  <span class="badge bg-info me-1">AMEX</span>
+                  <span class="badge bg-success">PayPal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
